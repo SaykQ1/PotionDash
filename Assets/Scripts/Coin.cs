@@ -1,16 +1,8 @@
-using UnityEngine;
-
-// A small coin. Collect all of them to win.
-public class Coin : MonoBehaviour
+public class Coin : PlayerEffect
 {
-    private void OnTriggerEnter(Collider other)
+    protected override void Apply(PlayerController player)
     {
-        PlayerController player = other.GetComponent<PlayerController>();
-
-        if (player != null)
-        {
-            player.AddCoin();
-            Destroy(gameObject);
-        }
+        player.AddCoin();
+        base.Apply(player);
     }
 }

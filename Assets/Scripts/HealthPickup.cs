@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // INCREASES the value: picking it up gives health back.
-public class HealthPickup : MonoBehaviour
+public class HealthPickup : PlayerEffect
 {
     [SerializeField] private string potionName = "Small Potion";
     [SerializeField] private int healAmount = 20;
@@ -15,15 +15,10 @@ public class HealthPickup : MonoBehaviour
         potion = new Potion(potionName, healAmount);
     }
 
-    private void OnTriggerEnter(Collider other)
+    protected override void Apply(PlayerController player)
     {
-        PlayerController player = other.GetComponent<PlayerController>();
-
-        if (player != null)
-        {
-            player.Health = player.Health + potion.HealAmount; // the guard stops it at maxHealth
-            Debug.Log("Picked up " + potion.Name + "! Health: " + player.Health);
-            Destroy(gameObject); // the potion disappears
-        }
+        player.Health += potion.HealAmount;
+        Debug.Log("Picked up " + potion.Name + "! Health: " + player.Health);
+        base.Apply(player);
     }
 }

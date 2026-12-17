@@ -2,7 +2,7 @@ using UnityEngine;
 
 // DECREASES the value: an enemy walks back and forth in a corridor.
 // Touching it takes health away.
-public class Enemy : MonoBehaviour
+public class Enemy : PlayerEffect
 {
     [SerializeField] private int damage = 25;
     [SerializeField] private float speed = 2f;
@@ -23,14 +23,9 @@ public class Enemy : MonoBehaviour
         transform.position = startPosition + direction * offset;
     }
 
-    private void OnTriggerEnter(Collider other)
+    protected override void Apply(PlayerController player)
     {
-        PlayerController player = other.GetComponent<PlayerController>();
-
-        if (player != null)
-        {
-            player.Health = player.Health - damage; // the guard stops it at 0
-            Debug.Log("Enemy hit! Health: " + player.Health);
-        }
+        player.Health -= damage;
+        Debug.Log("Enemy hit! Health: " + player.Health);
     }
 }
